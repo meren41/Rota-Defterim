@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Marka rengi: koyu petrol yeşili */
+  --color-brand-50: #effaf8;
+  --color-brand-100: #d7f1ec;
+  --color-brand-200: #b0e2da;
+  --color-brand-300: #7fcbc0;
+  --color-brand-400: #4dada1;
+  --color-brand-500: #319287;
+  --color-brand-600: #24756d;
+  --color-brand-700: #1f5e58;
+  --color-brand-800: #1c4b47;
+  --color-brand-900: #193e3b;
+  --color-brand-950: #0a2422;
+
+  /* Vurgu rengi: mercan */
+  --color-accent-50: #fff4f1;
+  --color-accent-100: #ffe5de;
+  --color-accent-400: #ff8a6e;
+  --color-accent-500: #f76b4b;
+  --color-accent-600: #e3502f;
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-pop-in: pop-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-slide-up: slide-up 0.25s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translate(-50%, 16px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-700 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply text-slate-900;
+  }
+  button:not(:disabled), [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-xs transition outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-700 text-white shadow-sm shadow-brand-900/20 hover:bg-brand-800;
+}
+@utility btn-accent {
+  @apply btn bg-accent-500 text-white shadow-sm shadow-accent-600/30 hover:bg-accent-600;
+}
+@utility btn-ghost {
+  @apply btn bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50;
+}
+@utility chip {
+  @apply inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition;
+}
+@utility chip-active {
+  @apply chip bg-slate-900 text-white;
+}
+@utility chip-idle {
+  @apply chip bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
