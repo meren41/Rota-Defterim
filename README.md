@@ -2,7 +2,7 @@
 
 Şehir seç, fotoğraflı katalogdan gezilecek yerleri keşfet ve planına ekle. Her durağın **günü, saati, süresi, tahmini harcaması ve notu** olur; planını **gün gün**, zaman çizelgesi şeklinde görürsün.
 
-> Canlı demo: _Netlify linkini buraya ekle_
+> Canlı demo: (https://rota-defterim.netlify.app/)
 
 ![Keşfet sayfası](docs/kesfet.jpg)
 
